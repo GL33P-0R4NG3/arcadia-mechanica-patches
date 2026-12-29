@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="arcadia_mechanica_patches"
+version="${mod_version}"
+displayName="Arcadia Patches"
+description="Compatibility fixes and gameplay rules for Arcadia Mechanica."
+[[dependencies.arcadia_mechanica_patches]]
+modId="mentalmagic"
+type="optional"
+versionRange="[1.0.1]"
+side="BOTH"
+[[mixins]]
+config="arcadia_mechanica_patches.mixins.json"

@@ -1,0 +1,3 @@
+# Copy to local.properties. Use forward slashes even on Windows.
+libraries=/path/to/ModrinthApp/meta/libraries
+dragonMods=/path/to/ModrinthApp/profiles/your-profile/mods

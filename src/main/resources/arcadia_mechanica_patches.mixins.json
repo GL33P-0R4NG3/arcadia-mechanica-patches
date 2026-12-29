@@ -1,0 +1,45 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "me.gleepowo.arcadiamechanicapatches.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "me.gleepowo.arcadiamechanicapatches.PatchPlugin",
+  "mixins": [
+    "SpiritFactory",
+    "SpiritTableMixin",
+    "BarebackDragonMixin",
+    "DragonCrouchMixin",
+    "DragonActivationMixin",
+    "DragonPowerMixin",
+    "FoundryCircleMixin",
+    "FoundryLadderMixin",
+    "AfkSpawnMixin",
+    "JoinBlockUseMixin",
+    "OriginProtectionMixin",
+    "ProtectedPlayerMixin",
+    "AetherConversionMixin",
+    "PortalMultipartMixin",
+    "PetPortalStepMixin"
+  ],
+  "client": [
+    "FaunaPortalCameraMixin",
+    "FaunaGroundAccess",
+    "MountedPortalViewMixin",
+    "MountedZoomMixin",
+    "MultipartPortalRenderMixin",
+    "CircleTraceMixin",
+    "CircleSendMixin",
+    "DragonAltarMixin",
+    "DragonDisplayMixin",
+    "DragonEditorMixin",
+    "DragonInventoryButtonMixin",
+    "DragonRowsMixin",
+    "DragonSelectionMixin",
+    "ParticularConfigMixin",
+    "ParticleRemovalMixin",
+    "SodiumAccessoriesCompatMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

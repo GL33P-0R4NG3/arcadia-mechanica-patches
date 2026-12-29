@@ -1,0 +1,190 @@
+naturalist:ant|tadpole|tadpole|10|20|Ant|蚂蚁
+naturalist:caterpillar|tadpole|frog|10|20|Caterpillar|毛毛虫
+naturalist:butterfly|parrot|tropical_fish|15|20|Butterfly|蝴蝶
+naturalist:bird|parrot|parrot|18|20|Bird|鸟
+naturalist:dragonfly|bat|allay|17|20|Dragonfly|蜻蜓
+naturalist:firefly|bat|bee|16|20|Firefly|萤火虫
+naturalist:duck|chicken|chicken|17|20|Duck|鸭
+naturalist:turkey|chicken|pig|20|20|Turkey|火鸡
+naturalist:rat|cat|bat|18|20|Rat|老鼠
+naturalist:mole|armadillo|armadillo|22|20|Mole|鼹鼠
+naturalist:snail|tadpole|cow|12|20|Snail|蜗牛
+naturalist:lizard|frog|frog|18|20|Lizard|蜥蜴
+naturalist:hedgehog|armadillo|armadillo|26|20|Hedgehog|刺猬
+naturalist:tortoise|turtle|turtle|30|20|Tortoise|陆龟
+naturalist:bass|cod|cod|12|20|Bass|鲈鱼
+naturalist:blobfish|tropical_fish|axolotl|22|20|Blobfish|水滴鱼
+naturalist:catfish|cod|squid|15|20|Catfish|鲶鱼
+naturalist:clam|cod|cod|10|20|Clam|蛤蜊
+naturalist:starfish|tropical_fish|salmon|12|20|Starfish|海星
+naturalist:anglerfish|glow_squid|glow_squid|26|25|Anglerfish|鮟鱇鱼
+naturalist:crab|pufferfish|salmon|23|25|Crab|螃蟹
+naturalist:giant_isopod|turtle|turtle|28|25|Giant Isopod|大王具足虫
+naturalist:jellyfish|glow_squid|glow_squid|25|25|Jellyfish|水母
+naturalist:piranha|pufferfish|salmon|28|25|Piranha|食人鱼
+naturalist:ray|dolphin|squid|35|25|Ray|鳐鱼
+naturalist:snake|cave_spider|turtle|38|25|Snake|蛇
+naturalist:desert_scorpion|spider|husk|50|25|Desert Scorpion|沙漠蝎
+naturalist:jungle_scorpion|cave_spider|cave_spider|52|25|Jungle Scorpion|丛林蝎
+naturalist:deer|cow|cow|32|25|Deer|鹿
+naturalist:capybara|pig|cow|28|20|Capybara|水豚
+naturalist:zebra|horse|panda|36|25|Zebra|斑马
+naturalist:giraffe|camel|camel|45|25|Giraffe|长颈鹿
+naturalist:ostrich|horse|horse|36|25|Ostrich|鸵鸟
+naturalist:vulture|phantom|phantom|44|25|Vulture|秃鹫
+naturalist:boar|hoglin|hoglin|60|30|Boar|野猪
+naturalist:black_bear|polar_bear|wither_skeleton|78|35|Black Bear|黑熊
+naturalist:bear|polar_bear|cow|85|35|Bear|灰熊
+naturalist:alligator|guardian|turtle|88|35|Alligator|短吻鳄
+naturalist:komodo_dragon|wolf|frog|76|35|Komodo Dragon|科莫多巨蜥
+naturalist:lion|wolf|ocelot|94|35|Lion|狮子
+naturalist:tiger|wolf|fox|98|35|Tiger|老虎
+naturalist:great_white_shark|elder_guardian|elder_guardian|125|40|Great White Shark|大白鲨
+naturalist:hippo|ravager|ravager|125|40|Hippo|河马
+naturalist:rhino|ravager|ravager|130|40|Rhino|犀牛
+naturalist:elephant|polar_bear|skeleton|110|35|Elephant|大象
+naturalist:mammoth|elder_guardian|cow|185|45|Mammoth|猛犸象
+naturalist:whale|dolphin|dolphin|135|35|Whale|鲸鱼
+bookofdragons:hooligan_drifter|wandering_trader|wandering_trader|42|20|Hooligan Drifter|流浪维京人
+bookofdragons:hobgobbler|hoglin|piglin|75|30|Hobgobbler|贪吃龙
+bookofdragons:terrible_terror|phantom|frog|84|30|Terrible Terror|恐怖小魔龙
+bookofdragons:speed_stinger|cave_spider|drowned|108|35|Speed Stinger|迅猛龙
+bookofdragons:gronckle|ravager|ravager|170|45|Gronckle|葛伦科龙
+bookofdragons:deadlynadder|phantom|guardian|175|45|Deadly Nadder|致命纳德龙
+bookofdragons:hideous_zippleback|witch|creeper|195|45|Hideous Zippleback|双头龙
+bookofdragons:monstrousnightmare|blaze|magma_cube|215|50|Monstrous Nightmare|烈焰狂魔龙
+bookofdragons:whispering_death|enderman|skeleton|230|50|Whispering Death|低语死神龙
+bookofdragons:skrill|enderman|shulker|270|55|Skrill|闪电龙
+bookofdragons:nightfury|enderman|ender_dragon|310|55|Night Fury|夜煞
+bodaddon:eel|pufferfish|guardian|32|25|Eel|鳗鱼
+dragonsurvival:hunter_hound|wolf|wolf|46|25|Hunter Hound|猎犬
+dragonsurvival:hunter_spearman|pillager|pillager|75|30|Hunter Spearman|猎人刃枪兵
+dragonsurvival:hunter_ambusher|stray|stray|85|30|Hunter Ambusher|猎人斥候
+dragonsurvival:hunter_knight|vindicator|iron_golem|110|35|Hunter Knight|猎人骑士
+dragonsurvival:hunter_griffin|phantom|bee|180|45|Hunter Griffin|猎人狮鹫
+dragonsurvival:hunter_leader|evoker|evoker|245|55|Hunter Leader|猎人首领
+aether:aerbunny|parrot|chicken|23|20|Aerbunny|天跃兔
+aether:aerwhale|dolphin|ghast|64|25|Aerwhale|云鲸
+aether:flying_cow|cow|cow|28|20|Flying Cow|天翼牛
+aether:moa|parrot|allay|44|25|Moa|恐鸟
+aether:phyg|pig|pig|25|20|Phyg|飞天猪
+aether:sheepuff|sheep|sheep|24|20|Sheepuff|云跳羊
+aether:blue_swet|slime|allay|48|20|Blue Swet|天蓝史维特
+aether:golden_swet|slime|bee|65|25|Golden Swet|金黄史维特
+aether:aechor_plant|cave_spider|shulker|58|25|Aechor Plant|箭毒花
+aether:cockatrice|phantom|turtle|80|30|Cockatrice|鸡蛇
+aether:mimic|shulker|cow|105|35|Mimic|拟箱怪
+aether:sentry|iron_golem|iron_golem|55|25|Sentry|爆破哨石
+aether:zephyr|ghast|ghast|66|25|Zephyr|西风啸云
+aether:whirlwind|phantom|ghast|45|20|Whirlwind|机遇旋风
+aether:evil_whirlwind|phantom|wither_skeleton|75|25|Evil Whirlwind|灾厄旋风
+aether:fire_minion|blaze|blaze|32|15|Fire Minion|烈焰奴仆
+aether:valkyrie|evoker|iron_golem|120|35|Valkyrie|女武神
+aether:slider|warden|skeleton|330|100|Slider|滑行魔石
+aether:valkyrie_queen|wither|allay|480|100|Valkyrie Queen|武神女王
+aether:sun_spirit|ender_dragon|blaze|650|100|Sun Spirit|烈阳巨灵
+deep_aether:aerglow_fish|glow_squid|glow_squid|20|20|Aerglow Fish|天鳞
+deep_aether:baby_zephyr|ghast|ghast|36|20|Baby Zephyr|西风嗤云
+deep_aether:gentle_wind|phantom|allay|60|25|Gentle Wind|和风
+deep_aether:quail|chicken|cow|16|20|Quail|鹌鹑
+deep_aether:venomite|cave_spider|cave_spider|63|25|Venomite|毒蜂
+deep_aether:windfly|allay|allay|25|20|Windfly|风蝇
+deep_aether:eots_controller|warden|guardian|480|100|Eye of the Storm|狂瞳龙卷
+mowziesmobs:baby_foliaath|tadpole|frog|12|15|Baby Foliaath|巨噬叶幼苗
+mowziesmobs:foliaath|cave_spider|frog|85|30|Foliaath|巨噬叶
+mowziesmobs:lantern|allay|allay|26|25|Lantern|荧光浮灯
+mowziesmobs:bluff|iron_golem|skeleton|72|25|Bluff|泥峭人
+mowziesmobs:grottol|shulker|allay|130|45|Grottol|岩壳居蟹
+mowziesmobs:naga|phantom|turtle|175|45|Naga|飞蛇
+mowziesmobs:umvuthana|pillager|pillager|70|25|Umvuthana|乌姆塔纳族人
+mowziesmobs:umvuthana_crane|witch|witch|95|30|Umvuthana Crane|乌姆塔纳食人鹤
+mowziesmobs:umvuthana_raptor|vindicator|vindicator|86|30|Umvuthana Raptor|乌姆塔纳猛禽
+mowziesmobs:umvuthana_follower_raptor|vindicator|vindicator|52|20|Umvuthana Follower|乌姆塔纳猛禽追随者
+mowziesmobs:elokosa_howler|ravager|ravager|175|45|Elokosa Howler|山魁
+mowziesmobs:elokosa_follower_howler|wolf|wolf|65|25|Elokosa|山魈
+mowziesmobs:ferrous_wroughtnaut|warden|iron_golem|420|100|Ferrous Wroughtnaut|钢铁守护者
+mowziesmobs:frostmaw|warden|stray|510|100|Frostmaw|霜冻巨兽
+mowziesmobs:umvuthi|wither|blaze|450|100|Umvuthi, the Sunbird|太阳鸟-乌姆武提
+mowziesmobs:sculptor|warden|husk|460|100|Tongbi, the Sculptor|雕刻家-通臂大师
+irons_spellbooks:apothecarist|witch|witch|78|25|Apothecarist|药剂师
+irons_spellbooks:archevoker|evoker|evoker|140|40|Archevoker|高位唤魔者
+irons_spellbooks:catacombs_zombie|zombie|zombie|60|20|Catacombs Zombie|墓穴僵尸
+irons_spellbooks:citadel_keeper|ravager|iron_golem|195|45|Ancient Knight|远古骑士
+irons_spellbooks:cryomancer|evoker|stray|122|35|Cryomancer|冰霜术士
+irons_spellbooks:cultist|witch|witch|85|30|Cultist|邪教徒
+irons_spellbooks:ice_spider|cave_spider|stray|55|20|Ice Spider|冰霜蜘蛛
+irons_spellbooks:magehunter_vindicator|vindicator|vindicator|87|30|Magehunter Vindicator|狩魔人卫道士
+irons_spellbooks:necromancer|evoker|wither_skeleton|135|35|Necromancer|亡灵术士
+irons_spellbooks:priest|witch|villager|90|30|Priest|牧师
+irons_spellbooks:pyromancer|blaze|blaze|123|35|Pyromancer|炽焰术士
+irons_spellbooks:dead_king|wither|wither|570|100|The Dead King|死者之王
+irons_spellbooks:fire_boss|ender_dragon|blaze|540|100|Echo of Tyros, First Flamebearer|提洛斯回响·原初受火者
+biomeswevegone:man_o_war|glow_squid|glow_squid|42|25|Man O' War|僧帽水母
+biomeswevegone:oddion|frog|frog|28|20|Oddion|奇异洋葱
+biomeswevegone:pumpkin_warden|iron_golem|fox|68|25|Pumpkin Warden|南瓜守卫
+modernfoundry:earth_slime|slime|slime|30|15|Earthslime|大地史莱姆
+modernfoundry:sky_slime|slime|allay|36|15|Skyslime|碧空史莱姆
+modernfoundry:ender_slime|slime|enderman|44|15|Enderslime|末影史莱姆
+modernfoundry:terracube|magma_cube|magma_cube|45|15|Terracube|黏土怪
+railways:conductor|villager|villager|28|15|Conductor|指挥机器人
+occultengineering:puca|fox|fox|40|20|Púca|变灵
+occultism:afrit|blaze|blaze|80|25|Afrit|火灵
+occultism:afrit_wild|blaze|blaze|125|35|Unbound Afrit|未受缚的火灵
+occultism:djinni|vex|vex|80|25|Djinni|巨灵
+occultism:foliot|vex|frog|45|20|Foliot|魔精
+occultism:marid|evoker|evoker|125|30|Marid|魔王
+occultism:marid_unbound|enderman|guardian|230|50|Unbound Marid|未受缚的魔王
+occultism:iesnium_golem|iron_golem|iron_golem|80|25|Iesnium Golem|艾瑟金属傀儡
+occultism:mercy_goat|goat|goat|45|25|Goat of Mercy|仁慈之山羊
+occultism:otherworld_bird|parrot|shulker|35|25|Drikwing|具翼
+occultism:wondering_trader|wandering_trader|wandering_trader|42|25|Wondering Trader|流琅商人
+occultism:possessed_bee|bee|bee|45|25|Possessed Bee|被附身的蜜蜂
+occultism:possessed_blaze|blaze|blaze|110|30|Possessed Blaze|被附身的烈焰人
+occultism:possessed_breeze|phantom|allay|90|30|Wild Breeze|荒野旋风人
+occultism:possessed_weak_breeze|phantom|allay|60|25|Wild Weak Breeze|荒野孱弱旋风人
+occultism:possessed_strong_breeze|phantom|allay|130|35|Wild Strong Breeze|荒野强大旋风人
+occultism:possessed_elder_guardian|elder_guardian|elder_guardian|260|55|Possessed Elder Guardian|被附身的远古守卫者
+occultism:possessed_enderman|enderman|enderman|125|30|Possessed Enderman|被附身的末影人
+occultism:possessed_endermite|endermite|endermite|48|20|Possessed Endermite|被附身的末影螨
+occultism:possessed_evoker|evoker|evoker|135|45|Wild Evoker|荒野唤魔者
+occultism:possessed_ghast|ghast|ghast|95|25|Possessed Ghast|被附身的恶魂
+occultism:possessed_guardian|guardian|guardian|74|25|Possessed Guardian|被附身的守卫者
+occultism:possessed_hoglin|hoglin|hoglin|94|35|Possessed Hoglin|被附身的疣猪兽
+occultism:possessed_phantom|phantom|phantom|70|25|Possessed Phantom|被附身的幻翼
+occultism:possessed_shulker|shulker|shulker|110|30|Possessed Shulker|被附身的潜影贝
+occultism:possessed_weak_shulker|shulker|shulker|75|25|Possessed Weak Shulker|被附身的孱弱潜影贝
+occultism:possessed_skeleton|skeleton|skeleton|65|25|Possessed Skeleton|被附身的骷髅
+occultism:possessed_warden|warden|warden|500|55|Possessed Warden|被附身的监守者
+occultism:possessed_witch|witch|witch|80|25|Possessed Witch|被附身的女巫
+occultism:possessed_zombie_piglin|zombified_piglin|zombified_piglin|60|25|Possessed Zombified Piglin|被附身的僵尸猪灵
+occultism:wild_bogged|stray|frog|61|20|Wild Bogged|荒野沼骸
+occultism:wild_cave_spider|cave_spider|cave_spider|50|20|Wild Cave Spider|荒野洞穴蜘蛛
+occultism:wild_horde_creeper|creeper|creeper|50|20|Wild Horde Creeper|荒野集群苦力怕
+occultism:wild_horde_drowned|drowned|drowned|45|20|Wild Horde Drowned|荒野集群溺尸
+occultism:wild_horde_husk|husk|husk|45|20|Wild Horde Husk|荒野集群尸壳
+occultism:wild_horde_silverfish|silverfish|silverfish|30|15|Wild Horde Silverfish|荒野集群蠹虫
+occultism:wild_hunt_skeleton|skeleton|skeleton|59|20|Wild Hunt Skeleton|狂猎骷髅
+occultism:wild_hunt_wither_skeleton|wither_skeleton|wither_skeleton|78|20|Wild Hunt Wither Skeleton|狂猎凋灵骷髅
+occultism:wild_husk|husk|husk|55|20|Wild Husk|荒野尸壳
+occultism:wild_silverfish|silverfish|silverfish|40|20|Wild Silverfish|荒野蠹虫
+occultism:wild_skeleton|skeleton|skeleton|59|20|Wild Skeleton|荒野骷髅
+occultism:wild_slime|slime|slime|35|15|Wild Slime|荒野史莱姆
+occultism:wild_spider|spider|spider|51|20|Wild Spider|荒野蜘蛛
+occultism:wild_stray|stray|stray|60|20|Wild Stray|荒野流浪者
+occultism:wild_zombie|zombie|zombie|56|20|Wild Zombie|荒野僵尸
+occultism:bat_familiar|bat|bat|12|10|Bat Familiar|蝙蝠使魔
+occultism:beaver_familiar|armadillo|armadillo|20|10|Beaver Familiar|河狸使魔
+occultism:beholder_familiar|guardian|guardian|24|10|Beholder Familiar|眼魔使魔
+occultism:blacksmith_familiar|villager|villager|20|10|Blacksmith Familiar|铁匠使魔
+occultism:chimera_familiar|wolf|wolf|24|10|Chimera Familiar|奇美拉使魔
+occultism:cthulhu_familiar|squid|squid|24|10|Cthulhu Familiar|克苏鲁使魔
+occultism:deer_familiar|cow|cow|20|10|Deer Familiar|小鹿使魔
+occultism:devil_familiar|vex|vex|24|10|Devil Familiar|恶魔使魔
+occultism:dragon_familiar|phantom|phantom|24|10|Dragon Familiar|龙使魔
+occultism:fairy_familiar|allay|allay|20|10|Fairy Familiar|妖精使魔
+occultism:goat_familiar|goat|goat|20|10|Goat Familiar|山羊使魔
+occultism:greedy_familiar|piglin|piglin|20|10|Greedy Familiar|贪婪使魔
+occultism:guardian_familiar|guardian|guardian|24|10|Guardian Familiar|守护者使魔
+occultism:headless_familiar|skeleton|skeleton|24|10|Headless Familiar|无头鼠骑士使魔
+occultism:mummy_familiar|husk|husk|20|10|Mummy Familiar|木乃伊使魔
+occultism:shub_niggurath_familiar|squid|squid|24|10|Shub Niggurath Familiar|莎布·尼古拉丝使魔

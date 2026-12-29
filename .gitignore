@@ -1,0 +1,16 @@
+.gradle/
+build/
+out/
+run/
+.idea/
+.vscode/
+*.iml
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+local/
+local.properties
+.env*
+compat-backups/
+build-local.ps1
+docs/pack-overrides.md
