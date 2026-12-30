@@ -19,7 +19,7 @@ import qouteall.imm_ptl.core.portal.Portal;
 import qouteall.imm_ptl.core.render.FrontClipping;
 import qouteall.imm_ptl.core.render.context_management.PortalRendering;
 
-// AP-PORTAL-02 | Immersive Portals 2.10.8 and Iris multipart projection. See PATCHES.md.
+// AP-PORTAL-02, AP-PORTAL-13 | Immersive Portals 2.10.8 and Iris projection. See PATCHES.md.
 @Pseudo
 @Mixin(targets = "qouteall.imm_ptl.core.render.CrossPortalEntityRenderer", remap = false)
 abstract class MultipartPortalRenderMixin {
@@ -73,7 +73,7 @@ abstract class MultipartPortalRenderMixin {
     }
 
     // RETURN includes the early Iris return. Use the portal mod's own projection
-    // transform, interpolation and reverse-portal checks only for these parents.
+    // transform, interpolation and reverse-portal checks for both contact types.
     @Inject(method = "onEndRenderingEntitiesAndBlockEntities", at = @At("RETURN"))
     private static void arcadia$drawFarHalf(PoseStack stack, CallbackInfo ci) {
         if (MultipartPortalView.CONTACTS.isEmpty() || isRenderingEntityProjection

@@ -1,9 +1,10 @@
 package me.gleepowo.arcadiamechanicapatches;
 
-// AP-PORTAL-02 | See PATCHES.md for integration scope and removal checks.
+// AP-PORTAL-02, AP-PORTAL-13 | See PATCHES.md for integration scope and removal checks.
 
 import java.lang.ref.WeakReference;
 import java.util.WeakHashMap;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -29,22 +30,33 @@ public final class MultipartPortalView {
     public static Portal contact(Entity parent) {
         WeakReference<Portal> ref = CONTACTS.get(parent);
         Portal portal = ref == null ? null : ref.get();
-        if (portal == null || portal.isRemoved() || parent.isRemoved()
-            || parent.level() != portal.level() || !portal.isVisible()) return null;
+        if (portal == null || parent.isRemoved() || parent.level() != portal.level()
+            || !visibleOpening(portal)) return null;
+        // A transfer can clear the physical contact between the client tick and this draw.
+        if (!((IEntityExtension) parent).isMultipartEntity()
+            && ((IEEntity) parent).ip_getCollidingPortal() != portal) return null;
         return portal;
     }
 
     public static void tick(Entity parent, boolean nativeProjection) {
         if (parent instanceof PartEntity<?> || parent instanceof Portal || !parent.level().isClientSide()) return;
-        IEntityExtension ext = (IEntityExtension) parent;
-        if (!ext.isMultipartEntity()) {
-            if (!CONTACTS.isEmpty()) CONTACTS.remove(parent);
-            return;
-        }
-        CONTACTS.remove(parent);
+        if (!CONTACTS.isEmpty()) CONTACTS.remove(parent);
         if (!IPGlobal.correctCrossPortalEntityRendering || !IPGlobal.enableClippingMechanism
             || parent.isRemoved() || !parent.isAlive()) return;
         IEEntity collision = (IEEntity) parent;
+        IEntityExtension ext = (IEntityExtension) parent;
+        if (!ext.isMultipartEntity()) {
+            // AP-PORTAL-13 | IPR 2.10.8 still records real contacts under Iris, but skips
+            // projection. Reuse that contact without a world query or a second entity.
+            // Keep the camera player's special first-person and mounted paths untouched.
+            if (nativeProjection || parent instanceof LocalPlayer) return;
+            Portal portal = collision.ip_getCollidingPortal();
+            if (portal != null && visibleOpening(portal) && portal.level() == parent.level()
+                && IrisInterface.invoker.isIrisPresent()) {
+                CONTACTS.put(parent, new WeakReference<>(portal));
+            }
+            return;
+        }
         // Leave the native path alone if it already tracks the root.
         if (nativeProjection && collision.ip_isCollidingWithPortal()) return;
         PartEntity<?>[] parts = ext.getParts();
@@ -61,8 +73,7 @@ public final class MultipartPortalView {
         double nearest = Double.POSITIVE_INFINITY;
         Vec3 center = parent.getBoundingBox().getCenter();
         for (Portal portal : parent.level().getEntitiesOfClass(Portal.class, bounds.inflate(0.03))) {
-            if (portal instanceof Mirror || !portal.isVisible() || !portal.isTeleportable()
-                || portal.getDestDim() == null || portal.getInnerClipping() == null) continue;
+            if (!visibleOpening(portal)) continue;
             // Paired portals occupy the same plane. Only project from the body's side.
             double distance = portal.getDistanceToPlane(center);
             if (distance < 0 || distance >= nearest) continue;
@@ -92,6 +103,11 @@ public final class MultipartPortalView {
             if (usable(parent, part)) bounds = bounds.minmax(part.getBoundingBox());
         }
         return original.minmax(qouteall.q_misc_util.Helper.transformBox(bounds, portal::transformPoint));
+    }
+
+    private static boolean visibleOpening(Portal portal) {
+        return !(portal instanceof Mirror) && !portal.isRemoved() && portal.isVisible()
+            && portal.isTeleportable() && portal.getDestDim() != null && portal.getInnerClipping() != null;
     }
 
     private static boolean usable(Entity parent, PartEntity<?> part) {

@@ -9,6 +9,10 @@
     "SpiritTableMixin",
     "BarebackDragonMixin",
     "DragonCrouchMixin",
+    "PossessorBoundsMixin",
+    "PossessorTargetMixin",
+    "PossessorCastMixin",
+    "PossessorAbilityMixin",
     "DragonActivationMixin",
     "DragonPowerMixin",
     "FoundryCircleMixin",
@@ -19,6 +23,8 @@
     "ProtectedPlayerMixin",
     "AetherConversionMixin",
     "PortalMultipartMixin",
+    "ProjectilePortalExitMixin",
+    "FastPortalFlightMixin",
     "PetPortalStepMixin"
   ],
   "client": [

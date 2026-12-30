@@ -15,6 +15,10 @@ final class PatchRequirements {
                 List.of();
             case "SpiritFactory", "SpiritTableMixin" ->
                 List.of("mentalmagic");
+            case "PossessorBoundsMixin", "PossessorTargetMixin" ->
+                List.of("playabledragons");
+            case "PossessorCastMixin", "PossessorAbilityMixin" ->
+                List.of("playabledragons", "dragonsurvival");
             case "DragonCrouchMixin" ->
                 List.of("dragonsurvival");
             case "DragonInventoryButtonMixin", "CircleTraceMixin", "CircleSendMixin" ->
@@ -33,7 +37,8 @@ final class PatchRequirements {
                 List.of("modernfoundry");
             case "AetherConversionMixin" ->
                 List.of("aether", "ip_aeronautics");
-            case "PortalMultipartMixin", "PetPortalStepMixin", "MultipartPortalRenderMixin" ->
+            case "PortalMultipartMixin", "PetPortalStepMixin", "MultipartPortalRenderMixin",
+                "ProjectilePortalExitMixin", "FastPortalFlightMixin" ->
                 List.of("ip_aeronautics");
             case "FaunaPortalCameraMixin", "FaunaGroundAccess", "MountedPortalViewMixin", "MountedZoomMixin" ->
                 List.of("ip_aeronautics", "faunaengine");

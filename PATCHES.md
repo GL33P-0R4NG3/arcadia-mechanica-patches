@@ -1,6 +1,6 @@
 # Arcadia Patches compatibility index
 
-Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.33. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
+Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.37. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
 
 [Client fixes](#client-compatibility) · [Origins](#origin-selection-and-powers) · [Riding](#dragon-riding) · [Dragon size](#dragon-dimensions) · [Magic](#mental-magic-pack-features) · [Foundry](#modern-foundry-compatibility) · [Protection](#idle-and-login-protection) · [Spawning](#natural-spawning) · [Followers](#portal-integration) · [Retired work](#retired-disabled-and-transferred-patches)
 
@@ -28,6 +28,9 @@ Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8
 | AP-PORTAL-04 | 0.8.31 | Immersive Portals Revamped, Aether portal rules | Server |
 | AP-PORTAL-11 | 0.8.32 | Fauna mounted view through Immersive Portals | Client |
 | AP-PORTAL-12 | 0.8.32 | Fauna animation after mounted portal travel | Client |
+| AP-PORTAL-13 | 0.8.34 | Immersive Portals Revamped 2.10.8 and Iris 1.8.14-beta.1 | Client |
+| AP-PORTAL-14 | 0.8.35 | Immersive Portals Revamped 2.10.8 projectile exit | Host |
+| AP-PORTAL-15 | 0.8.35 | Immersive Portals Revamped 2.10.8 fast regular entities | Host |
 
 Here “server” includes single-player's integrated server. Updating the client alone cannot change a dedicated server's logs. Tessellate's packet threading and railway changes are documented separately in that fork's PATCHES.md.
 
@@ -42,6 +45,24 @@ After an Immersive Portals or Fauna update, check whether both candidate selecti
 Observed with Immersive Portals Revamped 2.10.8, Iris 1.8.14-beta.1, Fauna Engine 1.3 and Book of Dragons 1.4.2. The normal renderer can miss limbs outside the parent box and disables ordinary projection when Iris is present. [MultipartPortalView](src/main/java/me/gleepowo/arcadiamechanicapatches/MultipartPortalView.java) checks part bounds. [MultipartPortalRenderMixin](src/main/java/me/gleepowo/arcadiamechanicapatches/mixin/MultipartPortalRenderMixin.java) clips and projects the parent without new physical entities. [PortalPartGeometry](src/main/java/me/gleepowo/arcadiamechanicapatches/PortalPartGeometry.java) handles plane tests.
 
 Plane checks passed. The player confirmed smooth rendering with Toothless. Other models and shader combinations remain unverified. On update, test nose, wings and tail crossing separately with Iris on and off. Watch for double images. If upstream handles both part bounds and shader projection, remove the client mixin, helper and now-unused geometry checks. Keep AP-PORTAL-01 independent.
+
+### AP-PORTAL-13 · Ordinary entity projection with Iris
+
+Immersive Portals Revamped 2.10.8 tracks collisions but disables cross-portal projection when Iris is present. For ordinary entities, [MultipartPortalView](src/main/java/me/gleepowo/arcadiamechanicapatches/MultipartPortalView.java) reads the existing collision and rechecks it before drawing. [MultipartPortalRenderMixin](src/main/java/me/gleepowo/arcadiamechanicapatches/mixin/MultipartPortalRenderMixin.java) uses the AP-PORTAL-02 clipping and projection path. This adds no physical entities or server work. Native projection, mirrors, shadow passes and the camera player stay outside the fallback. At overlapping openings only the primary contact is used.
+
+**Recheck** — In-game verification pending. Watch a cow, dropped item and another player partially cross both ways. Test with shaders on and off, then without Iris. Check for duplicate images, stale silhouettes after backing away and changes to dragon wings. Retire the ordinary contact branch if upstream enables native projection with Iris. Keep the multipart bounds fix independent.
+
+### AP-PORTAL-14 · Projectiles exiting behind the opening
+
+Immersive Portals Revamped 2.10.8 predicts a projectile's next position during detection. Its exit ray only reaches one block forward. On a miss it transforms the previous position, which can put the projectile behind the destination portal and send it back. [ProjectilePortalExitMixin](src/main/java/me/gleepowo/arcadiamechanicapatches/mixin/ProjectilePortalExitMixin.java) keeps successful results and [retries](src/main/java/me/gleepowo/arcadiamechanicapatches/ProjectilePortalExit.java) the selected opening with the original detection segment. IPR still owns transformation, velocity, clearance and cooldowns. No chunks are kept loaded.
+
+**Recheck** — A local plane replay of 27 Nether and Overworld transfers recovered 13 misses and preserved 14 original hits. In-game verification is pending. Throw pearls and fire arrows through both faces and near the frame. Check for immediate return crossings. Retire when IPR uses its actual detected intersection for placement. Keep AP-PORTAL-15's backward trace if still needed.
+
+### AP-PORTAL-15 · Fast regular entities
+
+[FastPortalFlightMixin](src/main/java/me/gleepowo/arcadiamechanicapatches/mixin/FastPortalFlightMixin.java) expands the existing loaded-entity scan margin from 4.5 to 8 blocks. This can examine more entities near busy portals. Above the original squared travel limit of 20, [FastPortalFlight](src/main/java/me/gleepowo/arcadiamechanicapatches/FastPortalFlight.java) requires an actual eye path through the opening, a step of at most 8 blocks and forward velocity of at least half the measured displacement. The same check permits a longer exit trace in AP-PORTAL-14. No extrapolation for ordinary mobs. Player and rider transfers use IPR's separate path and keep all their existing checks.
+
+**Recheck** — Run `verifyProjectileExit` and test unmounted flyers in both directions. Check fast approaches that stop before the plane, near misses, discontinuous position changes and ordinary mounted flight. Profile busy portals. Retire when upstream supports longer validated movement and exit traces. In-game verification is pending.
 
 ### AP-PORTAL-03 · Mounted camera jumps
 
@@ -162,6 +183,26 @@ Limits crouch height to 62.5% where needed. Tucks width by up to 10% above 0.78 
 **Recheck** — Check small, adult and ancient hitboxes at doors, stairs and ceilings. Keep unless native crouching meets the pack rule.
 
 [DragonCrouchMixin](src/main/java/me/gleepowo/arcadiamechanicapatches/mixin/DragonCrouchMixin.java)
+
+### AP-DRAGON-02 · Playable Dragons controller and Dragon Survival abilities
+
+**0.8.36 · Host and client**
+
+Only the player controlling a possessed dragon gets a 0.02-block seat anchor and loses vanilla picking and pushing. The dragon keeps its multipart hitboxes. Seat coordinates, camera height, ownership and shared health stay with Playable Dragons. Normal passengers keep their hitboxes.
+
+With Dragon Survival installed, reject new casts and let its ability tick automatically disable and recover abilities. This does not strip existing potions, rewrite progression or disable unrelated spell systems. See AP-ORIGIN-03 for NeoOrigins.
+
+**Recheck** — Compare F3+B, arrows and melee at the seat and body with a normal passenger. Check camera, casting, passive recovery, dismount, death and relog. Retire the bounds and targeting hooks when Playable Dragons handles its hidden rider. Recheck ability hooks separately on Dragon Survival updates.
+
+Implementation in PossessorBoundsMixin, PossessorTargetMixin, PossessorCastMixin and PossessorAbilityMixin.
+
+### AP-DRAGON-03 · Playable Dragons mob aim
+
+**0.8.37 · Host**
+
+[DragonForm](src/main/java/me/gleepowo/arcadiamechanicapatches/DragonForm.java) redirects NeoForge mob target selection from the hidden controller to the live dragon. Invalid targets clear instead. On first marker application, recheck existing targets and attack memories within 64 blocks per axis. Ordinary passengers and unrelated targets are unchanged. Custom AI that bypasses these events can still aim independently.
+
+**Recheck** — Let a skeleton acquire the player before and after possession. Compare arrow height, melee pursuit, ordinary riding and dismount. Retire when Playable Dragons routes mob targeting to its body.
 
 ## Mental Magic pack features
 
@@ -357,7 +398,7 @@ These entries describe history, not instructions to turn anything back on. Dates
 
 ## Coverage and provenance
 
-The source inventory includes both event subscribers and mixins. The entry point wires the join movement channel and dragon form registry. The 0.8.33 mixin configuration is authoritative for enabled hooks. Optional integrations can still be dormant when the corresponding mod is absent. Diagnostics are listed separately from gameplay behavior.
+The source inventory includes both event subscribers and mixins. The entry point wires the join movement channel and dragon form registry. The current mixin configuration is authoritative for enabled hooks. Optional integrations can still be dormant when the corresponding mod is absent. Diagnostics are listed separately from gameplay behavior.
 
 The history was reconstructed from local JAR content and registration lists, archived sources and project documentation. “By” means the earliest surviving evidence, not a claimed first release. Changes to class bytes alone do not prove a behavior change. There is no complete pre-0.6.5 archive. The independent async research project is outside this modpack inventory. Ordinary profile settings, keybinds and shader choices are outside this code inventory.
 

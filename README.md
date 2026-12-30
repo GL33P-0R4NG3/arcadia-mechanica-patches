@@ -12,8 +12,8 @@ I work on this in my free time. I'm sharing the source so other players and mod 
 
 | Area | Examples |
 | --- | --- |
-| Portals | Multipart rendering, pet and enemy pursuit, safer exits, mounted camera handling |
-| Dragons and origins | Combined dragon picker, crouching clearance, bareback riding, origin powers during transformations |
+| Portals | Entity projection with Iris, multipart rendering, pet and enemy pursuit, fast flight and projectile exits, mounted camera handling |
+| Dragons and origins | Combined dragon picker, crouching clearance, bareback riding, hidden rider hitboxes, mob targeting and ability suppression during transformations |
 | Mental Magic | Creature spirits, Rite of Forgetting, inscription circle interactions |
 | Modern Foundry | Recessed ladders and Overslime regeneration in dragon claws |
 | Client compatibility | Inventory button placement, particle handling and rendering fixes |

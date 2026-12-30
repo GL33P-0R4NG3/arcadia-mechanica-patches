@@ -1,5 +1,5 @@
 plugins { id 'java' }
-version = '0.8.33'
+version = '0.8.37'
 
 tasks.named('processResources', ProcessResources).configure {
     inputs.property('mod_version', project.version)
@@ -130,6 +130,14 @@ tasks.register('verifyMountedCrossing', JavaExec) {
     enableAssertions = true
 }
 tasks.named('check') { dependsOn 'verifyMountedCrossing' }
+
+tasks.register('verifyProjectileExit', JavaExec) {
+    classpath = sourceSets.mountedCheck.runtimeClasspath
+    mainClass = 'me.gleepowo.arcadiamechanicapatches.ProjectileExitCheck'
+    enableAssertions = true
+    if (project.hasProperty('projectileReplay')) args project.property('projectileReplay')
+}
+tasks.named('check') { dependsOn 'verifyProjectileExit' }
 
 // AP-CORE-01 | Exercise the packaged selection rules without loading any integration JARs.
 def mixinConfig = file('src/main/resources/arcadia_mechanica_patches.mixins.json')

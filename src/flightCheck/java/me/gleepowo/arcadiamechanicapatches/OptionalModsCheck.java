@@ -18,6 +18,8 @@ public final class OptionalModsCheck {
             }
         }
         assert PatchRequirements.applies("PortalMultipartMixin", "ip_aeronautics"::equals);
+        assert PatchRequirements.applies("ProjectilePortalExitMixin", "ip_aeronautics"::equals);
+        assert PatchRequirements.applies("FastPortalFlightMixin", "ip_aeronautics"::equals);
         assert !PatchRequirements.applies("MountedZoomMixin", "ip_aeronautics"::equals);
         assert PatchRequirements.applies("DragonCrouchMixin", "dragonsurvival"::equals);
         assert !PatchRequirements.applies("DragonInventoryButtonMixin", "dragonsurvival"::equals);
