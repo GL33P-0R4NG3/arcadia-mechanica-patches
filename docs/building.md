@@ -13,7 +13,7 @@ The Gradle wrapper compiles against a local NeoForge installation. Runtime integ
 | --- | --- |
 | NeoOrigins, Dragon Survival, Playable Dragons | 3.0.3, 2.0.78, 3.18.0 |
 | Book of Dragons, Fauna Engine | 1.4.2, 1.3 |
-| Immersive Portals Revamped | 2.10.8 |
+| Immersive Portals Revamped, Open Parties and Claims | 2.10.8, 0.34.1 |
 | Mental Magic, Modern Foundry (unofficial Tinkers' Construct port) | 1.0.1, 1.6.1 |
 | Sophisticated Backpacks, Sophisticated Core | 3.26.28.2310, 1.5.55.2561 |
 

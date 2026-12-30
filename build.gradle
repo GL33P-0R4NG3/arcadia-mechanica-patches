@@ -1,5 +1,5 @@
 plugins { id 'java' }
-version = '0.8.37'
+version = '0.8.38'
 
 tasks.named('processResources', ProcessResources).configure {
     inputs.property('mod_version', project.version)
@@ -36,7 +36,7 @@ def dragonMods = file(findProperty('dragonMods') ?: local.getProperty('dragonMod
 dependencies {
     compileOnly files(findProperty("neoOriginsJar") ?: new File(dragonMods, "neoorigins-3.0.3+1.21.1.jar"))
     compileOnly fileTree(dragonMods) {
-        include 'immersive_portals_revamped-*.jar', 'TinkersConstruct-Unofficial-Port-1.21.1-1.6.1-NeoForge.jar', 'sophisticatedbackpacks-1.21.1-*.jar', 'sophisticatedcore-1.21.1-*.jar', 'mentalmagic-1.21.1-1.0.1.jar', 'bookofdragons-*.jar', 'faunaengine-*.jar', 'playabledragons-*.jar', 'DragonSurvival-1.21.1-v2.0.78-05.12.2026-all.jar'
+        include 'open-parties-and-claims-neoforge-1.21.1-*.jar', 'immersive_portals_revamped-*.jar', 'TinkersConstruct-Unofficial-Port-1.21.1-1.6.1-NeoForge.jar', 'sophisticatedbackpacks-1.21.1-*.jar', 'sophisticatedcore-1.21.1-*.jar', 'mentalmagic-1.21.1-1.0.1.jar', 'bookofdragons-*.jar', 'faunaengine-*.jar', 'playabledragons-*.jar', 'DragonSurvival-1.21.1-v2.0.78-05.12.2026-all.jar'
     }
     compileOnly fileTree(libs) { include '**/authlib-*.jar', '**/joml-*.jar', '**/fastutil-*.jar' }
 }
@@ -83,6 +83,13 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
 }
+tasks.register('verifyNetherFrame', JavaExec) {
+    classpath = sourceSets.flightCheck.runtimeClasspath
+    mainClass = 'me.gleepowo.arcadiamechanicapatches.NetherFrameCheck'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'verifyNetherFrame' }
+
 tasks.register('verifyFlight', JavaExec) {
     classpath = sourceSets.flightCheck.runtimeClasspath
     mainClass = 'me.gleepowo.arcadiamechanicapatches.MotionCheck'

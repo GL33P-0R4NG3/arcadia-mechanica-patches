@@ -1,6 +1,6 @@
 # Arcadia Patches compatibility index
 
-Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.37. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
+Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.38. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
 
 [Client fixes](#client-compatibility) · [Origins](#origin-selection-and-powers) · [Riding](#dragon-riding) · [Dragon size](#dragon-dimensions) · [Magic](#mental-magic-pack-features) · [Foundry](#modern-foundry-compatibility) · [Protection](#idle-and-login-protection) · [Spawning](#natural-spawning) · [Followers](#portal-integration) · [Retired work](#retired-disabled-and-transferred-patches)
 
@@ -381,6 +381,18 @@ A crossing produced a long raycast in Fauna’s AttitudeSolver ground probe. Its
 **Recheck** — Fly through a portal with a large coordinate difference. Hover immediately and inspect the dragon, ground alignment and log for long rays. Repeat in reverse. Retire when Fauna rebases these caches after a dimension change. Keep AP-PORTAL-03 independent. Shader pipeline startup can still affect frame time.
 
 [Mounted crossing checks](src/mountedCheck/java/me/gleepowo/arcadiamechanicapatches/MountedCrossingCheck.java) cover distance guards, wall clearance and a synthetic crossing with Fauna’s real AttitudeState. These are isolated checks. Live visuals and shader timing are unverified.
+
+### AP-PORTAL-13 · Adaptive Nether frame placement
+
+**0.8.38 · Host · Immersive Portals Revamped 2.10.8 · Optional Open Parties and Claims 0.34.1**
+
+A deep cave mapped to Y −3. Creative placement used that point as the lower corner, so the Nether frame lost its bottom and both links broke. NetherFrameMixin intercepts new player-created adaptive exits from the Overworld after the existing-frame search. Ordinary air placement runs first with upstream forced placement disabled.
+
+For vertical frames, Survival and Creative can try up to 15 nearby planes centered horizontally around the mapped point. The fallback stays six blocks inside the dimension floor and logical roof. NetherFramePlacement checks the exact frame and opening before returning a shape to Immersive Portals. It skips unloaded, out-of-bounds and OPAC-claimed chunks (even your own), fluids, block entities and blocks outside the NetherFrame terrain list. Claim lookup errors reject the affected chunk.
+
+**Terrain impact** — The fallback can replace listed terrain and ores without drops, including player-placed copies in unclaimed areas. Only the portal plane is written. Ordinary neighbor updates still run. No landing area is excavated. Check the exit before crossing. Old partial frames remain. Set `-Darcadia.disableSurvivalNetherFallback=true` to disable terrain replacement in Survival.
+
+**Recheck** — NetherFrameCheck covers the 59 × 50 cave, both axes, roof limits and rejection. Test a fresh frame in Survival and Creative, then repeat against claimed chunks and a container. Verify the destination frame, surrounding walls and return trip. Retire the height workaround when upstream validates the whole destination. Survival terrain placement is an independent pack rule.
 
 ## Retired, disabled and transferred patches
 
