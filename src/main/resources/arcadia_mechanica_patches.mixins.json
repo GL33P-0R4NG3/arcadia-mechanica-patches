@@ -26,6 +26,7 @@
     "ProjectilePortalExitMixin",
     "FastPortalFlightMixin",
     "NetherFrameMixin",
+    "PortalLavaMixin",
     "PetPortalStepMixin"
   ],
   "client": [

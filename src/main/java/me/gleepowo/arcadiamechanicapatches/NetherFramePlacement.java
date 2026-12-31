@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,16 +36,19 @@ public final class NetherFramePlacement {
         // Suppress the upstream creative fallback, which uses mapped Y even when negative.
         IntBox box = NetherPortalGeneration.findAirCubePlacement(level, mapped, shape.axis, size, false);
         var check = new Check(level, shape);
-        if (box != null && !check.fits(box.l, false)) box = null;
+        if (box != null && !check.fits(box.l, NetherFrame.Mode.AIR)) box = null;
         boolean survival = player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
                 && !Boolean.getBoolean("arcadia.disableSurvivalNetherFallback");
         if (box == null && shape.axis != Direction.Axis.Y && (player.isCreative() || survival)) {
-            var base = NetherFrame.find(mapped.getX(), mapped.getY(), mapped.getZ(),
-                    size.getX(), size.getY(), size.getZ(), level.getMinBuildHeight(), check.roof,
-                    b -> check.fits(new BlockPos(b.x(), b.y(), b.z()), true));
-            if (base != null) {
+            // AP-PORTAL-14 | Reuse a complete, inactive rim before cutting another plane.
+            for (var mode : new NetherFrame.Mode[]{NetherFrame.Mode.REUSE, NetherFrame.Mode.CARVE}) {
+                var base = NetherFrame.find(mapped.getX(), mapped.getY(), mapped.getZ(),
+                        size.getX(), size.getY(), size.getZ(), level.getMinBuildHeight(), check.roof,
+                        b -> check.fits(new BlockPos(b.x(), b.y(), b.z()), mode));
+                if (base == null) continue;
                 box = IntBox.fromBasePointAndSize(new BlockPos(base.x(), base.y(), base.z()), size);
-                LOG.info("Selected terrain fallback for Nether frame {} to {}", box.l, box.h);
+                LOG.info("Selected {} for Nether frame {} to {}", mode, box.l, box.h);
+                break;
             }
         }
         if (box == null) {
@@ -66,21 +70,23 @@ public final class NetherFramePlacement {
             roof = Math.min(level.getMaxBuildHeight(), level.getMinBuildHeight() + level.dimensionType().logicalHeight());
         }
 
-        boolean fits(BlockPos base, boolean terrain) {
+        boolean fits(BlockPos base, NetherFrame.Mode mode) {
             BlockPos delta = base.subtract(shape.totalAreaBox.l);
-            for (BlockPos p : shape.frameAreaWithCorner) if (!replaceable(p.offset(delta), terrain)) return false;
-            for (BlockPos p : shape.area) if (!replaceable(p.offset(delta), terrain)) return false;
+            for (BlockPos p : shape.frameAreaWithCorner) if (!replaceable(p.offset(delta), mode, true)) return false;
+            for (BlockPos p : shape.area) if (!replaceable(p.offset(delta), mode, false)) return false;
             return true;
         }
 
-        private boolean replaceable(BlockPos pos, boolean terrain) {
+        private boolean replaceable(BlockPos pos, NetherFrame.Mode mode, boolean rim) {
             if (pos.getY() < level.getMinBuildHeight() || pos.getY() >= roof
                     || !level.getWorldBorder().isWithinBounds(pos)
                     || !usable.computeIfAbsent(new ChunkPos(pos), this::available)) return false;
             var state = level.getBlockState(pos);
-            if (state.hasBlockEntity() || !state.getFluidState().isEmpty()) return false;
-            return state.isAir() || (terrain && NetherFrame.terrain(
-                    BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString()));
+            boolean lava = state.is(Blocks.LAVA);
+            if (state.hasBlockEntity() || (!lava && !state.getFluidState().isEmpty())) return false;
+            boolean terrain = mode == NetherFrame.Mode.CARVE && NetherFrame.terrain(
+                    BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+            return mode.accepts(rim, state.isAir(), lava, state.is(Blocks.OBSIDIAN), terrain);
         }
 
         private boolean available(ChunkPos chunk) {

@@ -13,6 +13,16 @@ final class NetherFrame {
             "create:scoria", "mentalmagic:fire_ore", "modernfoundry:cobalt_ore",
             "malum:blazing_quartz_ore", "occultism:iesnium_ore_natural");
 
+    // AP-PORTAL-14 | Match the actual block, never a fluid inside another block.
+    enum Mode {
+        AIR, REUSE, CARVE;
+
+        boolean accepts(boolean rim, boolean air, boolean lava, boolean obsidian, boolean terrain) {
+            if (this == REUSE && rim) return obsidian;
+            return air || (this != AIR && lava) || (this == CARVE && terrain);
+        }
+    }
+
     record Base(int x, int y, int z) {}
 
     static boolean terrain(String id) {
