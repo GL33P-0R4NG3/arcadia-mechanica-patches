@@ -27,6 +27,7 @@
     "FastPortalFlightMixin",
     "NetherFrameMixin",
     "PortalLavaMixin",
+    "DeadPlayerChunkTrackingMixin",
     "PetPortalStepMixin"
   ],
   "client": [

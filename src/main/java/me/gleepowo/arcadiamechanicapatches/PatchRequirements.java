@@ -38,7 +38,8 @@ final class PatchRequirements {
             case "AetherConversionMixin" ->
                 List.of("aether", "ip_aeronautics");
             case "PortalMultipartMixin", "PetPortalStepMixin", "MultipartPortalRenderMixin",
-                "ProjectilePortalExitMixin", "FastPortalFlightMixin", "NetherFrameMixin", "PortalLavaMixin" ->
+                "ProjectilePortalExitMixin", "FastPortalFlightMixin", "NetherFrameMixin", "PortalLavaMixin",
+                "DeadPlayerChunkTrackingMixin" ->
                 List.of("ip_aeronautics");
             case "FaunaPortalCameraMixin", "FaunaGroundAccess", "MountedPortalViewMixin", "MountedZoomMixin" ->
                 List.of("ip_aeronautics", "faunaengine");

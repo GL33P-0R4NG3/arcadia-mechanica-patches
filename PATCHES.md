@@ -1,6 +1,6 @@
 # Arcadia Patches compatibility index
 
-Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.39. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
+Minecraft 1.21.1 · NeoForge 21.1.268. Current inventory for Arcadia Patches 0.8.40. Search the source for an ID to find the related code. The tables and notes record the observed builds, not a guarantee of compatibility with future releases.
 
 [Client fixes](#client-compatibility) · [Origins](#origin-selection-and-powers) · [Riding](#dragon-riding) · [Dragon size](#dragon-dimensions) · [Magic](#mental-magic-pack-features) · [Foundry](#modern-foundry-compatibility) · [Protection](#idle-and-login-protection) · [Spawning](#natural-spawning) · [Followers](#portal-integration) · [Retired work](#retired-disabled-and-transferred-patches)
 
@@ -403,6 +403,16 @@ A 59 × 50 exit broke shortly after creation and left an intact rim with 83 lava
 PortalLavaMixin rejects lava flowing into Immersive Portals placeholders using FlowingFluid.canHoldFluid. This affects all such placeholders, including existing portals. It leaves water and ordinary terrain unchanged. Lava can still hurt travelers immediately outside the plane.
 
 **Recheck** — Ignite a frame with source and flowing lava at the destination. Check both faces after several fluid ticks and confirm the rim is reused on retry. Check ordinary lava flow beside it and reject partial, occupied or claimed frames. Retire the flow guard if upstream makes placeholders lava-proof.
+
+### AP-PORTAL-15 · Chunk loading on the death screen
+
+**0.8.40 · Host · Immersive Portals Revamped 2.10.8**
+
+A connected player can remain on the server list after their character is removed by death. ImmPtlChunkTracking.tick still visits the list and updateForPlayer renews chunk tickets. During purge the mod removes watches for removed entities. Repeating both operations can reload hundreds of chunks around a stationary player. This also happens away from portals because the direct view uses the same system.
+
+DeadPlayerChunkTrackingMixin skips updateForPlayer only for the KILLED removal reason. Normal purge still runs. Living AFK players, dimension transfers, other watchers and respawned players keep normal tracking. No kick, automatic respawn or forced chunk unload is involved.
+
+**Recheck** — Record a stationary Survival player, then leave the death screen open for two minutes with another player online elsewhere. Compare chunk counts, C2ME chunk reads and young collections. Confirm another nearby player retains their view, then respawn and check ordinary loading and portal travel. Retire when upstream stops renewing tickets for removed characters.
 
 ## Retired, disabled and transferred patches
 
